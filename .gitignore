@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# modèle versionné
+!.env.example
+
+# notes de travail, gardées hors du dépôt public
+/docs/referencement.md
