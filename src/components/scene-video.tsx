@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimationButton } from "@/components/animation-button";
 import { PHONE } from "@/lib/media";
 
 type Props = {
@@ -101,20 +102,11 @@ export function SceneVideo({ name, className = "" }: Props) {
         <source src={`/video/${name}.mp4`} type="video/mp4" />
       </video>
       {(visible || blocked) && (
-        <button
-          type="button"
+        <AnimationButton
+          playing={playing}
           onClick={toggle}
-          aria-label={playing ? "Mettre l’animation en pause" : "Lancer l’animation"}
-          className="absolute right-3 bottom-6 z-10 grid size-11 place-items-center rounded-full bg-noir/60 text-lin/80 transition-colors hover:bg-or hover:text-noir sm:right-6 sm:bottom-6"
-        >
-          <svg viewBox="0 0 20 20" className="size-4" fill="currentColor" aria-hidden="true">
-            {playing ? (
-              <path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" />
-            ) : (
-              <path d="M6 3.5v13l11-6.5z" />
-            )}
-          </svg>
-        </button>
+          className="absolute right-3 bottom-6 z-10 sm:right-6"
+        />
       )}
     </>
   );

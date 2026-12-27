@@ -18,6 +18,8 @@ npm start       # sert la version de production
 | Familles de la carte, choix de la box | `src/config/menu.ts` |
 | Plats mis en avant | `src/components/dishes.tsx` |
 | Titre et texte de la bannière | `src/app/page.tsx` |
+| Page 404 : phrase et boutons | `src/app/not-found.tsx` |
+| Page 404 : bouchées et rythme de l'animation | `src/lib/bitten-burger.ts` |
 | Couleurs et style des titres | `src/app/globals.css` |
 | Police des titres (Archivo, licence libre OFL) | `src/assets/polices/archivo-titre.woff2` |
 | Logo | `src/components/logo.tsx`, `src/app/icon.svg`, `apple-icon.png`, `favicon.ico` |
@@ -37,6 +39,8 @@ Ce sont des images IA provisoires, à remplacer par de vraies photos des plats.
 - **Plats** (`src/assets/*.webp`) : photo détourée sur fond transparent, 1200 px de large au moins.
 - **Burgers** (`src/assets/burgers/`, et `burger.webp` pour le triple) : une photo par recette, toutes à la même
   échelle, le pain occupe 80 % de la largeur, pour que les tailles se comparent d'un coup d'œil.
+- **Page 404** (`src/assets/page-404/`) : `burger.webp` et `interieur.webp`, la mie et les steaks qu'on voit une fois
+  le burger croqué. Les deux sont calées l'une sur l'autre et se remplacent ensemble.
 - **Bannières** (`src/config/visuals.ts`) : une photo pour écran large, une pour téléphone (`-tel`),
   et les deux vidéos du même nom dans `public/video/` (`nom.mp4` et `nom-mobile.mp4`).
   Une vidéo garde exactement le cadrage de sa photo, sinon l'image saute au démarrage.
