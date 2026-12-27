@@ -26,8 +26,8 @@ npm start       # sert la version de production
 | Carte complète avec les prix, pour mémoire | `docs/carte.md` |
 | Notes de référencement, gardées hors du dépôt public | `docs/referencement.md` |
 
-`/burger` est une variante de l'accueil à présenter au client. Une fois la bannière choisie,
 supprimer `src/app/burger/`. Si c'est elle qui gagne, garder « à Cholet » dans le grand titre.
+`/burger` est une variante de l'accueil à présenter au client. Une fois la bannière choisie,
 
 Pour ajouter une page de spécialité, ajouter une entrée dans `src/config/specialties.ts` : le menu,
 le pied de page et le plan du site suivent. Ne plus changer l'adresse d'une page déjà en ligne.
@@ -39,6 +39,8 @@ Ce sont des images IA provisoires, à remplacer par de vraies photos des plats.
 - **Plats** (`src/assets/*.webp`) : photo détourée sur fond transparent, 1200 px de large au moins.
 - **Burgers** (`src/assets/burgers/`, et `burger.webp` pour le triple) : une photo par recette, toutes à la même
   échelle, le pain occupe 80 % de la largeur, pour que les tailles se comparent d'un coup d'œil.
+- **Tacos** (`src/assets/tacos/`) : `m.webp`, `l.webp` et `xl.webp` à la même échelle et sous le même angle, sans
+  recadrer : plus le fichier est large, plus le tacos est grand à l'écran. `gratine.webp` est la grande photo de la page.
 - **Page 404** (`src/assets/page-404/`) : `burger.webp` et `interieur.webp`, la mie et les steaks qu'on voit une fois
   le burger croqué. Les deux sont calées l'une sur l'autre et se remplacent ensemble.
 - **Bannières** (`src/config/visuals.ts`) : une photo pour écran large, une pour téléphone (`-tel`),
@@ -52,3 +54,4 @@ Ce sont des images IA provisoires, à remplacer par de vraies photos des plats.
 Définir `NEXT_PUBLIC_SITE_URL` (voir `.env.example`) avant le build. Sans elle,
 le site reste en `noindex` et n'apparaît pas dans Google. La suite (fiche Google, avis,
 annuaires) est dans `docs/referencement.md`.
+ 

@@ -10,7 +10,10 @@ import smashSimple from "@/assets/burgers/smash-simple.webp";
 import kebab from "@/assets/kebab.webp";
 import berliner from "@/assets/berliner.webp";
 import pizza from "@/assets/pizza.webp";
-import tacos from "@/assets/tacos.webp";
+import tacos from "@/assets/tacos/gratine.webp";
+import tacosL from "@/assets/tacos/l.webp";
+import tacosM from "@/assets/tacos/m.webp";
+import tacosXl from "@/assets/tacos/xl.webp";
 import zbox from "@/assets/zbox.webp";
 import { composer } from "@/config/menu";
 import { formatChoices } from "@/lib/format";
@@ -21,6 +24,15 @@ export type MenuItem = {
   /** Photos détourées ; plusieurs si la recette existe en plusieurs tailles, à nommer dans `label` */
   photos?: { image: StaticImageData; alt: string; label?: string }[];
 };
+
+/** Une taille d'un plat. Photos à la même échelle : plus le fichier est large, plus le plat est grand */
+export type DishSize = { name: string; text: string; image: StaticImageData; alt: string };
+
+/** Un titre, puis des recettes, ou les tailles d'un même plat de la plus petite à la plus grande */
+type Group = { title: string } & (
+  | { items: MenuItem[]; sizes?: never }
+  | { sizes: DishSize[]; items?: never }
+);
 
 /**
  * Une page par spécialité : chacune répond à une recherche précise dans Google
@@ -42,7 +54,7 @@ export type Specialty = {
   intro: string;
   image: StaticImageData;
   alt: string;
-  groups: { title: string; items: MenuItem[] }[];
+  groups: Group[];
   /** Plat à mettre en avant, avec sa photo */
   feature?: { id: string; title: string; text: string; image: StaticImageData; alt: string };
   questions: { question: string; answer: string }[];
@@ -123,14 +135,29 @@ export const specialties: Specialty[] = [
     intro:
       "Une tortilla, des frites, de la sauce fromagère, notre sauce signature, du cheddar et la viande de ton choix",
     image: tacos,
-    alt: "Tacos grillé coupé en deux, frites, viande et sauce fromagère",
+    alt: "Tacos gratiné au cheddar et marqué au grill, garni de frites, de viande et de sauce fromagère",
     groups: [
       {
         title: "Trois tailles",
-        items: [
-          { name: "M", text: "Une viande" },
-          { name: "L", text: "Deux viandes" },
-          { name: "XL", text: "Trois viandes" },
+        sizes: [
+          {
+            name: "M",
+            text: "Une viande",
+            image: tacosM,
+            alt: "Petit tacos gratiné à une viande, frites et sauce fromagère",
+          },
+          {
+            name: "L",
+            text: "Deux viandes",
+            image: tacosL,
+            alt: "Tacos moyen gratiné à deux viandes, frites et sauce fromagère",
+          },
+          {
+            name: "XL",
+            text: "Trois viandes",
+            image: tacosXl,
+            alt: "Grand tacos gratiné à trois viandes, frites et sauce fromagère",
+          },
         ],
       },
       {

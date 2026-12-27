@@ -8,6 +8,7 @@ import { PhotoMenu } from "@/components/photo-menu";
 import { PracticalInfo } from "@/components/practical-info";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SizeLineup } from "@/components/size-lineup";
 import { StructuredData } from "@/components/structured-data";
 import { Text } from "@/components/text";
 import { navigation } from "@/config/navigation";
@@ -37,7 +38,7 @@ const sectionTitle = "titre text-[min(11.5vw,3.25rem)] sm:text-6xl lg:text-7xl";
 export default async function SpecialtyPage(props: Props) {
   const specialty = await getSpecialty(props);
   const { slug, label, groups, feature, questions } = specialty;
-  const pictured = groups.some(({ items }) => items.some((item) => item.photos));
+  const pictured = groups.at(-1)?.items?.some((item) => item.photos);
 
   return (
     <>
@@ -49,10 +50,12 @@ export default async function SpecialtyPage(props: Props) {
 
         <section className="overflow-x-clip">
           <div className="page space-y-16 pt-16 pb-24 lg:space-y-24 lg:pt-24 lg:pb-36">
-            {groups.map(({ title, items }) => (
+            {groups.map(({ title, items, sizes }) => (
               <div key={title}>
                 <h2 className={sectionTitle}>{title}</h2>
-                {pictured ? (
+                {sizes ? (
+                  <SizeLineup sizes={sizes} />
+                ) : items.some((item) => item.photos) ? (
                   <PhotoMenu items={items} />
                 ) : (
                   <ul className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-y-12">
